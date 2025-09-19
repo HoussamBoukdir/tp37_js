@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-3.7.1.min.js"></script>
+    <script>
+        
+        $(function(){
+            $("p").css("color","red");
+            $("#div1").html("I'm here");
+            console.log($("#div2").html());
+            $("#div3").css("width","100px");
+            $("#div3").css("height","100px");
+            $("#div3").css("background","blue");
+            $("#div3").css("border  ","1px solid black");
+            $("#div3").css("border-radius","15px");
+            $("#div4").css({"width":"50px","height":"50px","background":"red","border":"1px dashed black","border-radius":"15px","margin":"10px"});
+            $("#bn").click(function(){
+                let nom = $("#id_nom").val();
+                alert("bonjour " + nom);
+            });
+            $("#som").click(function(){
+                let nbr1 = Number($("#nbr1").val());
+                let nbr2 = Number($("#nbr2").val());
+                var som = nbr1 + nbr2;
+                alert(som);
+            });
+            $("#div3").click(function(){
+                $(this).slideUp(2000).slideDown(2000);
+            })
+
+            $("a").attr("href", "https://www.ofppt.ma");
+
+            let li4=$("<li>", {"text":"quatre"});
+            $("ul").append(li4)
+            $("li").each(function(){
+                console.log($(this).html())
+            })
+
+            $("#div4").mouseenter(function(){
+                $(this).css("background-color", "yellow");
+            }).mouseleave(function(){
+                $(this).css("background-color","green")
+            })
+            })
+        
+    </script>
+</head>
+<body>
+    <p >paragraphe1</p>
+    <p>paragraphe2</p>
+    <div id="div1"></div>
+    <div id="div2">I'm not here</div>
+    <div id="div3"></div>
+    <div id="div4"></div>
+    <input type="text" id="id_nom">
+    <button id="bn">Affiche</button>
+    <br>
+    <input type="text" id="nbr1">
+    <input type="text" id="nbr2">
+    <button id="som">somme</button> <br>
+    <a href="https://www.google.com">Google</a> <br>
+    <ul>
+        <li>un</li>
+        <li>deux</li>
+        <li>trois</li>
+    </ul>
+    
+</body>
+</html>
